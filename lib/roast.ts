@@ -84,7 +84,7 @@ Card meanings:
 - year: their 2027 in one funny, harmless line.
 - cricket: which role they'd play in a gully cricket team, and why.
 - superpower: one oddly specific desi superpower.`;
-  const user = `Chart facts:\n${chartFacts(chart).map((f) => "- " + f).join("\n")}${chart.timeKnown ? "" : "\n(Birth time unknown: don't mention lagna or houses.)"}`;
+  const user = `Chart facts:\n${chartFacts(chart).map((f) => "- " + f).join("\n")}${chart.timeKnown ? "" : "\n(Birth time unknown: don't mention lagna or houses.)"}${lang === "hinglish" ? "\n\nWrite every card in Hinglish: Hindi words in Roman letters mixed with English, like \"Bhai, tera Saturn toh full corporate mode mein hai\". Not plain English." : ""}`;
   return { system, user };
 }
 
