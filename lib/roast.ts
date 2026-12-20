@@ -114,6 +114,7 @@ export async function writeRoast(chart: Chart, lang: Lang, client: Client | null
     const res = await client.messages.create({ model, max_tokens: 900, system, messages: [{ role: "user", content: user }] });
     const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     const got = parseCards(text);
+    if (!Object.keys(got).length) console.warn("roast: Claude reply had no usable cards");
     let used = 0;
     const cards = fb.map((c) => {
       const t = got[c.type];
@@ -121,7 +122,9 @@ export async function writeRoast(chart: Chart, lang: Lang, client: Client | null
       return c;
     });
     return { cards, source: used ? "claude" : "fallback" };
-  } catch {
+  } catch (e: any) {
+    // Log only the error type, never the chart or birth details.
+    console.warn("roast: Claude call failed", e?.status ?? "", e?.error?.error?.type ?? e?.name ?? "", String(e?.error?.error?.message ?? e?.message ?? "").slice(0, 200));
     return { cards: fb, source: "fallback" };
   }
 }
