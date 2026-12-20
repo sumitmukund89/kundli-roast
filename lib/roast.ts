@@ -111,10 +111,10 @@ export async function writeRoast(chart: Chart, lang: Lang, client: Client | null
   if (!client) return { cards: fb, source: "fallback" };
   try {
     const { system, user } = buildPrompt(chart, lang);
-    const res = await client.messages.create({ model, max_tokens: 900, system, messages: [{ role: "user", content: user }] });
+    const res = await client.messages.create({ model, max_tokens: 2000, system, messages: [{ role: "user", content: user }] });
     const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     const got = parseCards(text);
-    if (!Object.keys(got).length) console.warn("roast: Claude reply had no usable cards");
+    if (!Object.keys(got).length) console.warn("roast: Claude reply had no usable cards", JSON.stringify({ stop: (res as any).stop_reason, blocks: res.content.map((b) => b.type), len: text.length, starts: text.slice(0, 12) }));
     let used = 0;
     const cards = fb.map((c) => {
       const t = got[c.type];
